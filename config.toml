@@ -1,0 +1,15 @@
+# Seuil d'alerte (EUR TTC)
+threshold = 950
+
+[sites.certideal]
+label = "Certideal"
+url = "https://certideal.com/iphone-17-pro/iphone-17-pro-256-go-argent-21348"
+# Caractéristique 8 = état esthétique ; valeur 97 = Premium
+grade_feature = "8"
+grade_value = 97
+
+[sites.recommerce]
+label = "Recommerce"
+url = "https://www.recommerce.com/fr/iphone-17-pro-256go-argent?grade=5459&new_battery=1"
+# SKU : C = Très bon état, BA = batterie neuve
+sku_marker = ":C:BA:"

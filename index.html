@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prix iPhone 17 Pro 256 Go Argent</title>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-0: #f7f7f5;
+    --surface-1: #ffffff;
+    --border: #e4e4e0;
+    --grid: #ececea;
+    --text-primary: #191919;
+    --text-secondary: #666666;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --threshold: #191919;
+    --good: #0a7d2c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root {
+      color-scheme: dark;
+      --surface-0: #111111;
+      --surface-1: #191919;
+      --border: #2c2c2c;
+      --grid: #262626;
+      --text-primary: #efefef;
+      --text-secondary: #9c9c9c;
+      --series-1: #338ced;
+      --series-2: #e76624;
+      --threshold: #efefef;
+      --good: #3fbf62;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  .viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh; padding: 32px 20px 48px; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--text-secondary); margin: 0 0 24px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .card .name { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .swatch { width: 12px; height: 3px; border-radius: 2px; }
+  .card .price { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+  .card .meta { color: var(--text-secondary); font-size: 13px; }
+  .card a { color: inherit; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; border: 1px solid currentColor; }
+  .badge.good { color: var(--good); }
+  .badge.muted { color: var(--text-secondary); }
+  .panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .chart-box { position: relative; height: 420px; }
+  details { margin-top: 20px; }
+  summary { cursor: pointer; color: var(--text-secondary); }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; margin-top: 10px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-secondary); font-weight: 500; }
+  td.num { text-align: right; }
+  .empty { color: var(--text-secondary); padding: 40px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <div class="wrap">
+    <h1>iPhone 17 Pro · 256 Go · Argent, reconditionné</h1>
+    <p class="sub">Certideal (Premium) et Recommerce (Très bon état + batterie neuve). Relevé environ toutes les heures. Alerte à <strong id="thr">950 €</strong> ou moins.</p>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="panel">
+      <div class="chart-box"><canvas id="chart" aria-label="Évolution des prix par site" role="img"></canvas></div>
+    </div>
+
+    <details>
+      <summary>Tableau des relevés</summary>
+      <table id="table"><thead><tr><th>Date</th><th>Site</th><th>État</th><th class="num">Prix</th></tr></thead><tbody></tbody></table>
+    </details>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+<script>
+const THRESHOLD = 950;
+const SITES = [
+  { id: "certideal",  label: "Certideal",   color: "--series-1" },
+  { id: "recommerce", label: "Recommerce",  color: "--series-2" },
+];
+const MANUAL = { label: "Back Market", url: "https://www.backmarket.fr/fr-fr/p/go/e89926b5-5f9c-48c4-a0cb-d1206134bef9" };
+const STATUS = { ok: "Disponible", unavailable: "Indisponible", blocked: "Bloqué", error: "Erreur" };
+
+const css = (v) => getComputedStyle(document.querySelector(".viz-root")).getPropertyValue(v).trim();
+const eur = (x) => x == null ? "—" : x.toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+const when = (ts) => new Date(ts).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+document.getElementById("thr").textContent = eur(THRESHOLD);
+
+async function load(site) {
+  try {
+    const r = await fetch(`data/${site.id}.json?t=${Date.now()}`);
+    if (!r.ok) return [];
+    return (await r.json()).points || [];
+  } catch { return []; }
+}
+
+function renderCards(all) {
+  const el = document.getElementById("cards");
+  el.innerHTML = "";
+  for (const s of SITES) {
+    const pts = all[s.id];
+    const last = pts[pts.length - 1];
+    const lastOk = [...pts].reverse().find(p => p.status === "ok");
+    const prices = pts.filter(p => p.status === "ok").map(p => p.price);
+    const min = prices.length ? Math.min(...prices) : null;
+    let badge = "";
+    if (last) {
+      const cls = last.status === "ok" && last.price <= THRESHOLD ? "good" : "muted";
+      const txt = last.status === "ok" && last.price <= THRESHOLD ? "Sous le seuil" : STATUS[last.status] || last.status;
+      badge = `<span class="badge ${cls}">${txt}</span>`;
+    }
+    const url = (last && last.url) || (lastOk && lastOk.url);
+    el.insertAdjacentHTML("beforeend", `
+      <div class="card">
+        <div class="name"><span class="swatch" style="background:var(${s.color})"></span>${s.label} ${badge}</div>
+        <div class="price">${last && last.status === "ok" ? eur(last.price) : (lastOk ? eur(lastOk.price) : "—")}</div>
+        <div class="meta">${last ? "Relevé : " + when(last.ts) : "Aucun relevé"}${min != null ? " · min. " + eur(min) : ""}</div>
+        ${url ? `<div class="meta"><a href="${url}" target="_blank" rel="noopener">Voir l'offre ↗</a></div>` : ""}
+      </div>`);
+  }
+  el.insertAdjacentHTML("beforeend", `
+    <div class="card">
+      <div class="name">${MANUAL.label} <span class="badge muted">Non suivi</span></div>
+      <div class="price">—</div>
+      <div class="meta">Protection anti-bot : à vérifier à la main (Premium, 256 Go, eSIM, Argent).</div>
+      <div class="meta"><a href="${MANUAL.url}" target="_blank" rel="noopener">Voir sur Back Market ↗</a></div>
+    </div>`);
+}
+
+function renderTable(all) {
+  const rows = SITES.flatMap(s => all[s.id].map(p => ({ ...p, label: s.label })))
+    .sort((a, b) => b.ts.localeCompare(a.ts)).slice(0, 300);
+  document.querySelector("#table tbody").innerHTML = rows.map(p =>
+    `<tr><td>${when(p.ts)}</td><td>${p.label}</td><td>${STATUS[p.status] || p.status}</td><td class="num">${p.status === "ok" ? eur(p.price) : "—"}</td></tr>`
+  ).join("");
+}
+
+let chart;
+function renderChart(all) {
+  const ink = css("--text-secondary"), grid = css("--grid");
+  const allTs = SITES.flatMap(s => all[s.id].map(p => +new Date(p.ts)));
+  const datasets = SITES.map(s => ({
+    label: s.label,
+    // Seuls les relevés « disponible » sont tracés : bloqué, erreur ou indisponible = trou.
+    data: all[s.id].map(p => ({ x: +new Date(p.ts), y: p.status === "ok" ? p.price : null, url: p.url })),
+    borderColor: css(s.color),
+    backgroundColor: css(s.color),
+    borderWidth: 2,
+    stepped: "before",
+    spanGaps: false,
+    pointRadius: 0,
+    pointHoverRadius: 5,
+    pointHoverBorderWidth: 2,
+    pointHoverBorderColor: css("--surface-1"),
+  }));
+  if (allTs.length) {
+    datasets.push({
+      label: `Seuil ${eur(THRESHOLD)}`,
+      data: [{ x: Math.min(...allTs), y: THRESHOLD }, { x: Math.max(...allTs), y: THRESHOLD }],
+      borderColor: css("--threshold"), borderDash: [5, 4], borderWidth: 1.5,
+      pointRadius: 0, pointHoverRadius: 0, isThreshold: true,
+    });
+  }
+  if (chart) chart.destroy();
+  chart = new Chart(document.getElementById("chart"), {
+    type: "line",
+    data: { datasets },
+    options: {
+      maintainAspectRatio: false,
+      interaction: { mode: "nearest", axis: "x", intersect: false },
+      plugins: {
+        legend: { position: "top", align: "start", labels: { color: ink, boxWidth: 14, boxHeight: 2, usePointStyle: false } },
+        tooltip: {
+          filter: (i) => !i.dataset.isThreshold && i.parsed.y != null,
+          callbacks: {
+            title: (items) => items.length ? when(items[0].parsed.x) : "",
+            label: (i) => ` ${i.dataset.label} : ${eur(i.parsed.y)}`,
+          },
+        },
+      },
+      scales: {
+        x: { type: "time", time: { tooltipFormat: "dd/MM HH:mm", displayFormats: { hour: "HH:mm", day: "d MMM" } },
+             grid: { color: grid }, border: { display: false }, ticks: { color: ink, maxRotation: 0 } },
+        y: { grid: { color: grid }, border: { display: false },
+             ticks: { color: ink, callback: (v) => v.toLocaleString("fr-FR") + " €" },
+             suggestedMin: THRESHOLD - 50 },
+      },
+      onClick: (e, els) => { const el = els[0]; if (!el) return; const d = chart.data.datasets[el.datasetIndex].data[el.index]; if (d && d.url) window.open(d.url, "_blank"); },
+    },
+  });
+}
+
+async function main() {
+  const lists = await Promise.all(SITES.map(load));
+  const all = Object.fromEntries(SITES.map((s, i) => [s.id, lists[i]]));
+  renderCards(all);
+  renderTable(all);
+  if (!SITES.some(s => all[s.id].length)) {
+    document.querySelector(".chart-box").innerHTML = '<div class="empty">Pas encore de relevé.</div>';
+    return;
+  }
+  renderChart(all);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => renderChart(all));
+}
+main();
+setInterval(main, 10 * 60 * 1000);
+</script>
+</body>
+</html>
