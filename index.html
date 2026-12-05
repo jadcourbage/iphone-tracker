@@ -192,7 +192,7 @@ function renderChart(all) {
       },
       scales: {
         x: { type: "time", time: { tooltipFormat: "dd/MM HH:mm", displayFormats: { millisecond: "HH:mm", second: "HH:mm", minute: "HH:mm", hour: "HH:mm", day: "dd/MM", week: "dd/MM", month: "MM/yyyy" } },
-             grid: { color: grid }, border: { display: false }, ticks: { color: ink, maxRotation: 0 } },
+             grid: { color: grid }, border: { display: false }, ticks: { color: ink, maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } },
         y: { grid: { color: grid }, border: { display: false },
              ticks: { color: ink, callback: (v) => v.toLocaleString("fr-FR") + " €" },
              suggestedMin: THRESHOLD - 50 },
