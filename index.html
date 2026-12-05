@@ -157,7 +157,10 @@ function renderChart(all) {
     borderWidth: 2,
     stepped: "before",
     spanGaps: false,
-    pointRadius: 0,
+    // Un marqueur sur le dernier relevé de chaque site (visible même avec un seul point).
+    pointRadius: (c) => c.dataIndex === c.dataset.data.length - 1 ? 4 : 0,
+    pointBorderWidth: 2,
+    pointBorderColor: css("--surface-1"),
     pointHoverRadius: 5,
     pointHoverBorderWidth: 2,
     pointHoverBorderColor: css("--surface-1"),
@@ -188,7 +191,7 @@ function renderChart(all) {
         },
       },
       scales: {
-        x: { type: "time", time: { tooltipFormat: "dd/MM HH:mm", displayFormats: { hour: "HH:mm", day: "d MMM" } },
+        x: { type: "time", time: { tooltipFormat: "dd/MM HH:mm", displayFormats: { millisecond: "HH:mm", second: "HH:mm", minute: "HH:mm", hour: "HH:mm", day: "dd/MM", week: "dd/MM", month: "MM/yyyy" } },
              grid: { color: grid }, border: { display: false }, ticks: { color: ink, maxRotation: 0 } },
         y: { grid: { color: grid }, border: { display: false },
              ticks: { color: ink, callback: (v) => v.toLocaleString("fr-FR") + " €" },
