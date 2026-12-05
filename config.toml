@@ -1,5 +1,5 @@
 # Seuil d'alerte (EUR TTC)
-threshold = 950
+threshold = 970
 
 [sites.certideal]
 label = "Certideal"

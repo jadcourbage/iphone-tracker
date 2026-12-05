@@ -4,7 +4,7 @@ Ce projet relève environ toutes les heures, via GitHub Actions, le prix de :
 - **Certideal** : Premium ;
 - **Recommerce** : Très bon état avec batterie neuve.
 
-Quand une offre disponible est à **950 € ou moins**, une notification push ntfy arrive avec le prix et le lien. La page `index.html`, servie par GitHub Pages, affiche l'historique des prix.
+Quand une offre disponible est à **970 € ou moins**, une notification push ntfy arrive avec le prix et le lien. La page `index.html`, servie par GitHub Pages, affiche l'historique des prix.
 
 Back Market n'est pas suivi : sa protection Cloudflare bloque tout navigateur automatisé. La page web affiche un lien pour vérifier à la main.
 
