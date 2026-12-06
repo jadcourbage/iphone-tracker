@@ -36,6 +36,13 @@
    "price": 1109.9,
    "available": true,
    "url": "https://www.recommerce.com/fr/iphone-17-pro-256go-argent?grade=5459&new_battery=1"
+  },
+  {
+   "ts": "2026-12-06T20:26:32+00:00",
+   "status": "ok",
+   "price": 1109.9,
+   "available": true,
+   "url": "https://www.recommerce.com/fr/iphone-17-pro-256go-argent?grade=5459&new_battery=1"
   }
  ]
 }
