@@ -64,6 +64,13 @@
    "price": 1130.99,
    "available": true,
    "url": "https://certideal.com/iphone-17-pro/iphone-17-pro-256-go-argent-21351"
+  },
+  {
+   "ts": "2026-12-08T14:17:47+00:00",
+   "status": "error",
+   "available": false,
+   "url": "https://certideal.com/iphone-17-pro/iphone-17-pro-256-go-argent-21348",
+   "detail": "ValueError: combinationProducts introuvable"
   }
  ]
 }
