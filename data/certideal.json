@@ -85,6 +85,13 @@
    "available": false,
    "url": "https://certideal.com/iphone-17-pro/iphone-17-pro-256-go-argent-21348",
    "detail": "ValueError: combinationProducts introuvable"
+  },
+  {
+   "ts": "2026-12-10T05:44:44+00:00",
+   "status": "error",
+   "available": false,
+   "url": "https://certideal.com/iphone-17-pro/iphone-17-pro-256-go-argent-21348",
+   "detail": "ValueError: combinationProducts introuvable"
   }
  ]
 }
