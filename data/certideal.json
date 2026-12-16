@@ -155,6 +155,13 @@
    "available": false,
    "url": "https://certideal.com/iphone-17-pro/iphone-17-pro-256-go-argent-21348",
    "detail": "ValueError: combinationProducts introuvable"
+  },
+  {
+   "ts": "2026-12-16T18:02:34+00:00",
+   "status": "ok",
+   "price": 1124.99,
+   "available": true,
+   "url": "https://certideal.com/iphone-17-pro/iphone-17-pro-256-go-argent-21351"
   }
  ]
 }
